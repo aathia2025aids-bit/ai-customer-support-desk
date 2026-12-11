@@ -1,0 +1,20 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "prebuild": "node check-env.js"
+  },
+  "dependencies": {
+    "react": "19",
+    "react-dom": "19",
+    "react-router-dom": "7",
+    "axios": "1",
+    "lucide-react": "latest",
+    "vite": "6",
+    "@vitejs/plugin-react": "4",
+    "tailwindcss": "4",
+    "@tailwindcss/vite": "4"
+  },
+  "type": "module"
+}

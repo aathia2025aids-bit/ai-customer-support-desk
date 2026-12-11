@@ -1,0 +1,25 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "node src/server.js",
+    "seed": "node scripts/seed.js",
+    "test": "jest --runInBand",
+    "smoke": "node scripts/smoke.js",
+    "start": "node src/server.js"
+  },
+  "dependencies": {
+    "mongoose": "8",
+    "express": "5",
+    "cors": "latest",
+    "dotenv": "16",
+    "zod": "3",
+    "redis": "5",
+    "jest": "30",
+    "supertest": "7"
+  },
+  "jest": {
+    "setupFiles": [
+      "<rootDir>/tests/env.js"
+    ]
+  }
+}

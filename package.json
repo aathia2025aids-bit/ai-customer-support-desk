@@ -1,0 +1,19 @@
+{
+  "private": true,
+  "scripts": {
+    "setup": "npm install",
+    "seed": "npm run seed -w backend",
+    "dev": "concurrently -k \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "test": "npm test -w backend",
+    "build": "npm run build -w frontend",
+    "smoke": "npm run smoke -w backend"
+  },
+  "dependencies": {
+    "concurrently": "9",
+    "prettier": "3"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

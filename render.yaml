@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: supportdesk-ai-api
+    runtime: node
+    plan: free
+    autoDeployTrigger: off
+    buildCommand: npm ci --workspace backend --include-workspace-root=false
+    startCommand: npm start --workspace backend
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OLLAMA_MODEL
+        value: qwen2.5:3b
+      - key: OLLAMA_EMBED_MODEL
+        value: nomic-embed-text
+      - key: EMBED_DIM
+        value: "768"
+      - key: MIN_SCORE
+        value: "0.52"
+      - key: FRONTEND_URL
+        sync: false
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: OLLAMA_BASE_URL
+        sync: false
+      - key: OLLAMA_TOKEN
+        sync: false

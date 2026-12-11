@@ -1,0 +1,112 @@
+[
+  [
+    "Password reset",
+    "How do I reset my password?",
+    "Select Forgot password on the sign-in page and enter your account email. Check your inbox and spam folder. The link expires 30 minutes after it is issued. Request a fresh link if expired."
+  ],
+  [
+    "Account management",
+    "How can I change my account email?",
+    "Open Account → Profile → Email, enter the new address and confirm the verification email before signing in again."
+  ],
+  [
+    "Payment issues",
+    "Why has my payment failed?",
+    "Verify your billing address, card expiry and available funds. Complete bank verification. If declined again, contact your bank or try another payment method."
+  ],
+  [
+    "Refunds",
+    "What is the refund policy?",
+    "Request a return within 30 days of delivery. After inspection and approval we issue the refund to the original payment method within 5–7 business days."
+  ],
+  [
+    "Order tracking",
+    "How can I track my order?",
+    "Go to My Orders, open the order and select Track package. A tracking link also appears in your dispatch email. Allow up to 24 hours for the first scan."
+  ],
+  [
+    "Shipping",
+    "How long does standard shipping take?",
+    "Standard shipping typically takes 3–5 business days after dispatch. Check the checkout estimate for your postal code."
+  ],
+  [
+    "Product troubleshooting",
+    "Why won't my wireless earbuds pair?",
+    "Charge both buds, forget the old Bluetooth device and hold the case button for ten seconds until the light flashes. Select Orbit Buds in Bluetooth settings."
+  ],
+  [
+    "Returns",
+    "How do I return a product?",
+    "In My Orders choose Return item within 30 days of delivery. Select a reason, download the label and send the item with all accessories."
+  ],
+  [
+    "Warranty",
+    "What does the product warranty cover?",
+    "Orbit electronics include a one-year warranty against manufacturing defects. Accidental damage is excluded. Submit the invoice and serial number to support."
+  ],
+  [
+    "Subscription management",
+    "How do I cancel Orbit Plus?",
+    "In Account → Membership choose Cancel renewal and confirm. Benefits remain active until the current paid period ends."
+  ],
+  [
+    "Order tracking",
+    "My package says delivered but is missing. What should I do?",
+    "Check reception, nearby doors and household members. If still missing after 24 hours, contact support with your order number for a carrier investigation."
+  ],
+  [
+    "Shipping",
+    "Can I change the shipping address?",
+    "Before packing starts, select Edit address under My Orders. After packing, contact support to check carrier options."
+  ],
+  [
+    "Payment issues",
+    "I was charged twice. What should I do?",
+    "Check whether both transactions have settled. Pending authorizations usually clear within 5 business days. Report two settled charges with transaction references. Never share your full card number."
+  ],
+  [
+    "Refunds",
+    "Where is my approved refund?",
+    "Check the original payment account. If more than 7 business days have passed since approval, send support your refund reference for tracing."
+  ],
+  [
+    "Returns",
+    "What if I received a damaged item?",
+    "Report damage through My Orders within 48 hours of delivery. Attach photos of the packaging and product and retain both for review."
+  ],
+  [
+    "Account management",
+    "How do I download my invoice?",
+    "Select My Orders, open a dispatched order and choose Download invoice to save a PDF."
+  ],
+  [
+    "Subscription management",
+    "How can I update my subscription card?",
+    "Open Account → Membership → Billing and select Replace card. Complete verification before the next renewal."
+  ],
+  [
+    "Product troubleshooting",
+    "My portable speaker will not charge. What can I try?",
+    "Try the supplied USB cable with a working adapter for 30 minutes. If the indicator remains off, contact support. Stop using damaged equipment."
+  ],
+  [
+    "Shipping",
+    "Do you ship internationally?",
+    "Orbit currently ships only within India. Enter your PIN code at checkout to check delivery availability."
+  ],
+  [
+    "Order tracking",
+    "Can I cancel an order before dispatch?",
+    "Use Cancel order in My Orders before packing begins. Once packing starts, review return options after delivery."
+  ],
+  [
+    "Password reset",
+    "My password reset link expired. Can I reuse it?",
+    "Expired links cannot be reused. Request a new link from Forgot password and use only the latest email within 30 minutes."
+  ],
+  [
+    "Warranty",
+    "How do I submit a warranty claim?",
+    "Open Support → Warranty request, enter the serial number and attach the invoice and a description of the defect."
+  ]
+]
