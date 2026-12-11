@@ -10,12 +10,14 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
+      - key: AI_PROVIDER
+        value: cloudflare
       - key: OLLAMA_MODEL
-        value: qwen2.5:3b
+        value: "@cf/meta/llama-3.1-8b-instruct-fp8-fast"
       - key: OLLAMA_EMBED_MODEL
-        value: nomic-embed-text
+        value: "@cf/baai/bge-small-en-v1.5"
       - key: EMBED_DIM
-        value: "768"
+        value: "384"
       - key: MIN_SCORE
         value: "0.52"
       - key: FRONTEND_URL
@@ -26,7 +28,7 @@ services:
         sync: false
       - key: DEMO_PASSWORD
         sync: false
-      - key: OLLAMA_BASE_URL
+      - key: CF_ACCOUNT_ID
         sync: false
-      - key: OLLAMA_TOKEN
+      - key: CF_AI_TOKEN
         sync: false

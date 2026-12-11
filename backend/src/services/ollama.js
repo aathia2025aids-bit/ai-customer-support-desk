@@ -1,6 +1,63 @@
 const env = process.env;
+let lastProbe = 0;
+async function run(model, body) {
+  const r = await fetch(
+    "https://api.cloudflare.com/client/v4/accounts/" +
+      env.CF_ACCOUNT_ID +
+      "/ai/run/" +
+      model,
+    {
+      method: "POST",
+      redirect: "error",
+      headers: {
+        Authorization: "Bearer " + env.CF_AI_TOKEN,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body),
+      signal: AbortSignal.timeout(60000),
+    },
+  );
+  if (!r.ok) throw Error("Inference rejected");
+  const data = await r.json();
+  if (!data.success || !data.result) throw Error("Inference unavailable");
+  return data.result;
+}
+async function cloud(path, body) {
+  if (path === "tags") {
+    if (Date.now() - lastProbe > 300000) {
+      await Promise.all([
+        cloud("embed", { input: ["availability"] }),
+        cloud("chat", {
+          messages: [{ role: "user", content: "Reply OK" }],
+          options: { num_predict: 8 },
+        }),
+      ]);
+      lastProbe = Date.now();
+    }
+    return {
+      models: [env.OLLAMA_MODEL, env.OLLAMA_EMBED_MODEL].map((name) => ({
+        name,
+      })),
+    };
+  }
+  if (path === "embed") {
+    const text = body.input.map((s) =>
+      s.replace(/^search_(document|query): /, ""),
+    );
+    const result = await run(env.OLLAMA_EMBED_MODEL, { text });
+    return { embeddings: validateVectors(result.data, text.length, 384) };
+  }
+  const result = await run(env.OLLAMA_MODEL, {
+    messages: body.messages,
+    temperature: 0.2,
+    max_tokens: body.options.num_predict,
+  });
+  if (!result.response?.trim()) throw Error("Missing reply");
+  return { message: { content: result.response } };
+}
 async function call(path, body) {
   try {
+    if (env.AI_PROVIDER === "cloudflare") return await cloud(path, body);
     const r = await fetch(env.OLLAMA_BASE_URL + "/api/" + path, {
       method: body ? "POST" : "GET",
       redirect: "error",

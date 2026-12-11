@@ -11,7 +11,7 @@ import {
 import { Head, New, Wait, Table } from "../components/UI";
 import { useData } from "../hooks/useData";
 import { states } from "../services/api";
-const services = { mongodb: "MongoDB", redis: "Redis", ollama: "Ollama" };
+const services = { mongodb: "MongoDB", redis: "Redis", ollama: "Cloudflare AI" };
 function Lights({ q, full }) {
   return (
     <>

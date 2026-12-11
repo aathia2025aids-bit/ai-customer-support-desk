@@ -33,6 +33,19 @@ function validate(e) {
     throw Error("One exact HTTPS frontend origin required");
   if (requireValue("DEMO_PASSWORD").length < 24)
     throw Error("Generate a random demo password of 24+ characters");
+  if (e.AI_PROVIDER === "cloudflare") {
+    if (!/^[0-9a-f]{32}$/i.test(requireValue("CF_ACCOUNT_ID")))
+      throw Error("Invalid Cloudflare account");
+    requireValue("CF_AI_TOKEN");
+    if (
+      e.OLLAMA_MODEL !== "@cf/meta/llama-3.1-8b-instruct-fp8-fast" ||
+      e.OLLAMA_EMBED_MODEL !== "@cf/baai/bge-small-en-v1.5" ||
+      +e.EMBED_DIM !== 384 ||
+      !(+e.MIN_SCORE > 0 && +e.MIN_SCORE <= 1)
+    )
+      throw Error("Cloudflare model settings mismatch");
+    return;
+  }
   const host = new URL(requireValue("OLLAMA_BASE_URL"));
   if (
     host.protocol !== "https:" ||
